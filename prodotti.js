@@ -5,7 +5,7 @@
 
 const EMAIL_ORDINI = "info@notaris.it";
 const HERO = "bluhoodiecar.jpeg";
-const VIDEO = "video/notaris.mp4";
+const VIDEO = "notaris-blue-hoodie-car-final.mp4";
 
 const p = (reparto, categoria, nome, prezzo, colori, novita = false) => ({
   id: `${reparto}-${nome}`.toLowerCase().replace(/\s+/g, "-"),
