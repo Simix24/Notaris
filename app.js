@@ -6,7 +6,8 @@ const CATEGORIE = ["felpe", "giacche", "maglie", "pantaloni", "tutto"];
 const Maiu = (s) => s[0].toUpperCase() + s.slice(1);
 const ETICHETTE = { bambino: "For Kids" };
 const Nome = (r) => ETICHETTE[r] || Maiu(r);
-const euro = (n) => n.toLocaleString("it-IT", { style: "currency", currency: "EUR" });
+const euro = (n) =>
+  n.toLocaleString("it-IT", { style: "currency", currency: "EUR" });
 const perId = new Map(PRODOTTI.map((x) => [x.id, x]));
 const trova = (id) => perId.get(id);
 const ridotto = matchMedia("(prefers-reduced-motion: reduce)");
@@ -47,7 +48,10 @@ function badge(el, n) {
 
 function aggiornaBadge() {
   badge($("#nPref"), pref.length);
-  badge($("#nCart"), cart.reduce((t, r) => t + r.q, 0));
+  badge(
+    $("#nCart"),
+    cart.reduce((t, r) => t + r.q, 0),
+  );
 }
 
 function salva() {
@@ -90,7 +94,7 @@ document.addEventListener(
       img.classList.add("vuota");
     }
   },
-  true
+  true,
 );
 
 const card = (x) => `
@@ -123,7 +127,7 @@ function home() {
   </section>
 
   <section class="video">
-    <video src="${esc(VIDEO)}" controls muted loop playsinline preload="metadata"></video>
+    <video id="videoHome" src="${esc(VIDEO)}" muted loop playsinline preload="metadata"></video>
   </section>
 
   <section>
@@ -181,16 +185,22 @@ function mostra() {
   let titolo = "Notaris";
 
   if (pagina === "c" && REPARTI.includes(reparto)) {
-    const lista = PRODOTTI
-      .filter((x) => x.reparto === reparto && (cat === "tutto" || x.categoria === cat))
-      .sort((a, b) => a.categoria.localeCompare(b.categoria) || a.nome.localeCompare(b.nome));
+    const lista = PRODOTTI.filter(
+      (x) => x.reparto === reparto && (cat === "tutto" || x.categoria === cat),
+    ).sort(
+      (a, b) =>
+        a.categoria.localeCompare(b.categoria) || a.nome.localeCompare(b.nome),
+    );
     titolo = `${Nome(reparto)} — Notaris`;
     html = `<section><h1>${esc(Nome(reparto))}</h1>
       <div class="filtri">${CATEGORIE.map((k) => `<a href="#/c/${reparto}/${k}" class="${k === cat ? "attivo" : ""}" ${k === cat ? 'aria-current="page"' : ""}>${esc(Maiu(k))}</a>`).join("")}</div>
       ${griglia(lista, "Nessun prodotto in questa sezione.")}</section>`;
   } else if (pagina === "novita") {
     titolo = "Novità — Notaris";
-    html = `<section><h1>Novità</h1>${griglia(PRODOTTI.filter((x) => x.novita), "Presto in arrivo.")}</section>`;
+    html = `<section><h1>Novità</h1>${griglia(
+      PRODOTTI.filter((x) => x.novita),
+      "Presto in arrivo.",
+    )}</section>`;
   } else if (pagina === "preferiti") {
     titolo = "Preferiti — Notaris";
     html = `<section><h1>Preferiti</h1>${griglia(pref.map(trova).filter(Boolean), "Non hai ancora preferiti. Apri un prodotto e aggiungilo con il cuore.")}</section>`;
@@ -205,6 +215,7 @@ function mostra() {
   $("#app").innerHTML = html;
   osserva();
   preparaCarosello();
+  preparaVideo();
 }
 
 /* Stato scheda prodotto isolato: zero ri-render completo al cambio variante */
@@ -217,7 +228,10 @@ function renderScheda() {
 
   const colIdx = Math.min(Math.max(statoScheda.col, 0), x.colori.length - 1);
   const coloreAttuale = x.colori[colIdx];
-  const taglie = x.reparto === "bambino" ? ["4", "6", "8", "10", "12"] : ["S", "M", "L", "XL"];
+  const taglie =
+    x.reparto === "bambino"
+      ? ["4", "6", "8", "10", "12"]
+      : ["S", "M", "L", "XL"];
   const neiPref = pref.includes(x.id);
 
   s.innerHTML = `
@@ -236,12 +250,16 @@ function renderScheda() {
           ${x.colori
             .map(
               (k, i) =>
-                `<button class="pallino ${i === colIdx ? "attivo" : ""}" type="button" style="background:${esc(k[1])}" data-col="${i}" aria-label="Colore ${esc(k[0])}" aria-pressed="${i === colIdx}"></button>` ) .join("")} </div>  <p class="etichetta-scelta">Taglia ${statoScheda.taglia ? `<span>${esc(statoScheda.taglia)}</span>` : ""}</p>
+                `<button class="pallino ${i === colIdx ? "attivo" : ""}" type="button" style="background:${esc(k[1])}" data-col="${i}" aria-label="Colore ${esc(k[0])}" aria-pressed="${i === colIdx}"></button>`,
+            )
+            .join(
+              "",
+            )} </div>  <p class="etichetta-scelta">Taglia ${statoScheda.taglia ? `<span>${esc(statoScheda.taglia)}</span>` : ""}</p>
         <div class="scelte" role="group" aria-label="Taglie disponibili">
           ${taglie
             .map(
               (t) =>
-                `<button class="taglia ${t === statoScheda.taglia ? "attivo" : ""}" type="button" data-taglia="${esc(t)}" aria-pressed="${t === statoScheda.taglia}">${esc(t)}</button>`
+                `<button class="taglia ${t === statoScheda.taglia ? "attivo" : ""}" type="button" data-taglia="${esc(t)}" aria-pressed="${t === statoScheda.taglia}">${esc(t)}</button>`,
             )
             .join("")}
         </div>
@@ -300,10 +318,19 @@ $("#scheda").addEventListener("click", (e) => {
       return;
     }
     const r = cart.find(
-      (item) => item.id === x.id && item.col === statoScheda.col && item.taglia === statoScheda.taglia
+      (item) =>
+        item.id === x.id &&
+        item.col === statoScheda.col &&
+        item.taglia === statoScheda.taglia,
     );
     if (r) r.q += 1;
-    else cart.push({ id: x.id, col: statoScheda.col, taglia: statoScheda.taglia, q: 1 });
+    else
+      cart.push({
+        id: x.id,
+        col: statoScheda.col,
+        taglia: statoScheda.taglia,
+        q: 1,
+      });
     salva();
     if (location.hash.startsWith("#/carrello")) mostra();
     s.close();
@@ -317,7 +344,7 @@ $("#voci").innerHTML =
   <details name="rep">
     <summary>${esc(Nome(r))}</summary>
     ${CATEGORIE.map((k) => `<a href="#/c/${r}/${k}">${esc(Maiu(k))}</a>`).join("")}
-  </details>`
+  </details>`,
   ).join("") + `<a class="grande" href="#/novita">Novità</a>`;
 
 $("#apri").onclick = () => $("#menu").showModal();
@@ -345,7 +372,7 @@ $("#app").onclick = (e) => {
     });
     const totale = cart.reduce((t, r) => t + trova(r.id).prezzo * r.q, 0);
     location.href = `mailto:${EMAIL_ORDINI}?subject=${encodeURIComponent("Ordine Notaris")}&body=${encodeURIComponent(
-      `${righe.join("\n")}\n\nTotale: ${euro(totale)}`
+      `${righe.join("\n")}\n\nTotale: ${euro(totale)}`,
     )}`;
   }
 };
@@ -369,7 +396,7 @@ const osservatore = ridotto.matches
           }
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px 40px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px 40px 0px" },
     );
 
 function osserva() {
@@ -383,7 +410,9 @@ function osserva() {
     osservatore.observe(el);
   });
   setTimeout(() => {
-    document.querySelectorAll(".rivela:not(.dentro)").forEach((el) => el.classList.add("dentro"));
+    document
+      .querySelectorAll(".rivela:not(.dentro)")
+      .forEach((el) => el.classList.add("dentro"));
   }, 1400);
 }
 
@@ -399,14 +428,18 @@ function preparaCarosello() {
 
   const aggiorna = () => {
     const max = c.scrollWidth - c.clientWidth;
-    if (barra) barra.style.width = `${max > 0 ? 12 + (c.scrollLeft / max) * 88 : 100}%`;
+    if (barra)
+      barra.style.width = `${max > 0 ? 12 + (c.scrollLeft / max) * 88 : 100}%`;
   };
   resizeCarosello = aggiorna;
   c.addEventListener("scroll", aggiorna, { passive: true });
   addEventListener("resize", resizeCarosello, { passive: true });
   aggiorna();
 
-  let giu = false, x0 = 0, s0 = 0, mosso = false;
+  let giu = false,
+    x0 = 0,
+    s0 = 0,
+    mosso = false;
   c.addEventListener("pointerdown", (e) => {
     if (e.pointerType !== "mouse") return;
     giu = true;
@@ -437,7 +470,7 @@ function preparaCarosello() {
         mosso = false;
       }
     },
-    true
+    true,
   );
 }
 
@@ -450,3 +483,21 @@ window.addEventListener("hashchange", () => {
 
 aggiornaBadge();
 mostra();
+// Video: parte da solo quando entra in vista, tasti solo in hover
+function preparaVideo() {
+  const v = $("#videoHome");
+  if (!v) return;
+  v.controls = false;
+  const io = new IntersectionObserver(
+    (voci) => {
+      for (const voce of voci) {
+        if (voce.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      }
+    },
+    { threshold: 0.35 },
+  );
+  io.observe(v);
+  v.addEventListener("mouseenter", () => (v.controls = true));
+  v.addEventListener("mouseleave", () => (v.controls = false));
+}
