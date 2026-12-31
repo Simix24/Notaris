@@ -12,7 +12,7 @@
   --grigio: #e7e7e7;
   --grigio2: #d4d4d4;
   --testo2: #6f6f6f;
-  --bordeaux: #20125c;
+  --bordeaux: #1f2f8a;
   --accento: #080808;
   --molla: cubic-bezier(0.22, 1, 0.36, 1);
   --pad: clamp(16px, 4vw, 56px);
@@ -322,7 +322,7 @@ video {
     120% 160% at 15% 0%,
     #1f2f8a,
     var(--bordeaux) 55%,
-    #0b0a38
+    #1f2f8a
   );
   color: #fff;
   text-align: center;
