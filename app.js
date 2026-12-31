@@ -175,7 +175,7 @@ function carrello() {
       </div>`;
     })
     .join("")}
-  <h2>Totale ${esc(euro(totale))}</h2>
+  <h2>Totale - ${esc(euro(totale))}</h2>
   <button class="btn" type="button" id="ordina">Invia ordine via email</button></section>`;
 }
 
