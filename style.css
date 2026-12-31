@@ -258,3 +258,45 @@ h1,.categoria,summary,.grande{font-family:"Metrim",Archivo,Arial,sans-serif;font
   html{scroll-behavior:auto}
   .rivela{opacity:1;transform:none}
 }
+
+/* Footer iOS: niente schiacciamento */
+@media (max-width: 640px) {
+  footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+    row-gap: 22px;
+    padding: 30px 18px calc(28px + env(safe-area-inset-bottom));
+    align-items: start;
+  }
+
+  footer > img {
+    grid-column: 1 / -1;
+    height: 48px;
+    width: auto;
+    justify-self: start;
+  }
+
+  footer div {
+    min-width: 0;
+    width: auto;
+  }
+
+  footer h3 {
+    margin: 0 0 10px;
+    line-height: 1.2;
+  }
+
+  footer a {
+    display: block;
+    padding: 5px 0;
+    line-height: 1.35;
+    white-space: normal;
+  }
+
+  footer p {
+    grid-column: 1 / -1;
+    margin: 0;
+    line-height: 1.4;
+  }
+}
