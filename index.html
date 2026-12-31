@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notaris</title>
+<meta name="description" content="Notaris: felpe, giacche, maglie e pantaloni streetwear per uomo, donna e bambino.">
+<meta name="theme-color" content="#F1F1F1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="Notaris">
+<meta property="og:description" content="Nuovi arrivi e drop esclusivi. Entra nella community Notaris.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="favicon.png">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAACi0lEQVR4nLWWO2syQRiFX5dd70S8QETWVIGkULCJlZWFQn5ASGEhWAipRW0CJmCR1lJ/gAii0TRBWVELmwRSxEJQCxWUmOAVwcTofsWC5JtVcVBPtZwzc55ldpkZAJ5CodBisWD/12AwoGlaLBY/Pj6yPLXb7ePjY37VahEEwTAMUvH+/k5RFACoVKpWq4Wk2Wx2bRvfWiwWT09PiPn9/T2fzwGg1+vl83kk/fj4wAAAQK1WQ5yjoyORSMQ9V6tVJJ1Op3gA/gSapvV6/bqUZVk8gEAgQByJRHJ5ebku3aDVgJVyuVxisXj78dgAg8Fgs9kOCACAm5sb2LjiuwKsVuv5+fnPz8+hABRFud3u39/f/QMqlYrX6wWAq6sro9G4f8BgMAiHw51OR6fTOZ3O/QNIkhwOhwzDAIBQKNw/gFMikcAajw0oFAob9rU9AHq9Xi6XOwhAoVBwuynuKm0LODk5OTs7A4B8Pt/tdvcPEIlEDw8PCoXi6+vr5eVlV8DK3WY2mxEEAQDtdntXgFKpRJzpdOrz+fr9PkmSJpNpV4DdbkecRqNRq9UIgggEAhcXF0i64QhaAbBYLA6HAzHH4/FsNmNZtlQqTSYTJKVpeh1ghdRqdTgcRi4mr6+vy9dMJpNI2u/3sXZAIEkyGo3+rXh7e+O+MADc3t7y716RSAQDAAByuTyTySznl8tl7uIFAH6/H2mPx+MajQYPAABqtbpYLHIV9XpdKpVy/t3d3d/25+dnmUyG3b5kpNNplmXH47FWq+XMUCi0bGcYhv9P44miKI/H02w2r6+vOSeVSnHtqVRq1/alVCrV6ekpAGg0ms/Pz9FodH9/j3XybCW5XB4MBmOxmNls3nLKP7m3m8ngDucQAAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="salta" href="#app">Vai ai contenuti</a>
+<div class="promo">Spedizione gratuita sopra i 75&nbsp;€ · Resi gratuiti entro 30 giorni</div>
+<header>
+  <button id="apri" aria-label="Apri menu" aria-haspopup="dialog"><span></span><span></span><span></span></button>
+  <a href="#/" class="marchio" aria-label="Notaris — home"><img src="Notaris_Script.png" alt="Notaris" fetchpriority="high" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'marchio-testo',textContent:'NOTARIS'}))"></a>
+  <nav aria-label="Preferiti e carrello">
+    <a href="#/preferiti" class="icona" aria-label="Preferiti">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg>
+      <b class="badge" id="nPref" hidden>0</b>
+    </a>
+    <a href="#/carrello" class="icona" aria-label="Carrello">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1.1 12.2a1.5 1.5 0 0 1-1.5 1.3H8.1a1.5 1.5 0 0 1-1.5-1.3L5.5 8Z"/><path d="M8.5 10.5V6.8a3.5 3.5 0 0 1 7 0v3.7"/></svg>
+      <b class="badge" id="nCart" hidden>0</b>
+    </a>
+  </nav>
+</header>
+
+<dialog id="menu" aria-label="Menu">
+  <button class="chiudi" aria-label="Chiudi menu">✕</button>
+  <div id="voci"></div>
+</dialog>
+<dialog id="scheda" aria-label="Scheda prodotto"></dialog>
+<main id="app"></main>
+
+<footer>
+  <img src="Notaris_Logo.png" alt="" loading="lazy" onerror="this.remove()">
+  <div><h3>Negozio</h3><a href="#/c/uomo/tutto">Uomo</a><a href="#/c/donna/tutto">Donna</a><a href="#/c/bambino/tutto">For Kids</a><a href="#/novita">Novità</a></div>
+  <div><h3>Assistenza</h3><a href="mailto:info@notaris.it">Contattaci</a><a href="#/">Spedizioni e resi</a><a href="#/">Privacy</a></div>
+  <div><h3>Seguici</h3><a href="https://instagram.com" rel="noopener">Instagram</a><a href="https://tiktok.com" rel="noopener">TikTok</a></div>
+  <p>© 2027 Notaris. Tutti i diritti riservati.</p>
+</footer>
+<div id="avviso" role="status" aria-live="polite"></div>
+
+<script src="prodotti.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
