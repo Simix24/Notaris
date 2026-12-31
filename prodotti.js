@@ -4,7 +4,7 @@
    colore: ["Nome", "#codice", "percorso/file.png"] */
 
 const EMAIL_ORDINI = "info@notaris.it";
-const HERO = "ragazzifelpa.jpeg";
+const HERO = "bluhoodiecar.jpeg";
 const VIDEO = "video/notaris.mp4";
 
 const p = (reparto, categoria, nome, prezzo, colori, novita = false) => ({
