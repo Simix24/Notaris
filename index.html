@@ -8,12 +8,13 @@
     <meta name="theme-color" content="#F1F1F1" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Notaris" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="format-detection" content="telephone=no" />
     <meta property="og:title" content="Notaris" />
     <meta property="og:description" content="Nuovi arrivi e drop esclusivi. Entra nella community Notaris." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="favicon.png" />
+    <meta property="og:image" content="ragazzifelpa.jpeg" />
     <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAACi0lEQVR4nLWWO2syQRiFX5dd70S8QETWVIGkULCJlZWFQn5ASGEhWAipRW0CJmCR1lJ/gAii0TRBWVELmwRSxEJQCxWUmOAVwcTofsWC5JtVcVBPtZwzc55ldpkZAJ5CodBisWD/12AwoGlaLBY/Pj6yPLXb7ePjY37VahEEwTAMUvH+/k5RFACoVKpWq4Wk2Wx2bRvfWiwWT09PiPn9/T2fzwGg1+vl83kk/fj4wAAAQK1WQ5yjoyORSMQ9V6tVJJ1Op3gA/gSapvV6/bqUZVk8gEAgQByJRHJ5ebku3aDVgJVyuVxisXj78dgAg8Fgs9kOCACAm5sb2LjiuwKsVuv5+fnPz8+hABRFud3u39/f/QMqlYrX6wWAq6sro9G4f8BgMAiHw51OR6fTOZ3O/QNIkhwOhwzDAIBQKNw/gFMikcAajw0oFAob9rU9AHq9Xi6XOwhAoVBwuynuKm0LODk5OTs7A4B8Pt/tdvcPEIlEDw8PCoXi6+vr5eVlV8DK3WY2mxEEAQDtdntXgFKpRJzpdOrz+fr9PkmSJpNpV4DdbkecRqNRq9UIgggEAhcXF0i64QhaAbBYLA6HAzHH4/FsNmNZtlQqTSYTJKVpeh1ghdRqdTgcRi4mr6+vy9dMJpNI2u/3sXZAIEkyGo3+rXh7e+O+MADc3t7y716RSAQDAAByuTyTySznl8tl7uIFAH6/H2mPx+MajQYPAABqtbpYLHIV9XpdKpVy/t3d3d/25+dnmUyG3b5kpNNplmXH47FWq+XMUCi0bGcYhv9P44miKI/H02w2r6+vOSeVSnHtqVRq1/alVCrV6ekpAGg0ms/Pz9FodH9/j3XybCW5XB4MBmOxmNls3nLKP7m3m8ngDucQAAAAAElFTkSuQmCC" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,7 +27,7 @@
     <div class="promo">Spedizione gratuita sopra i 75&nbsp;€ · Resi gratuiti entro 30 giorni</div>
 
     <header>
-      <button id="apri" aria-label="Apri menu" aria-haspopup="dialog">
+      <button id="apri" type="button" aria-label="Apri menu" aria-haspopup="dialog">
         <span></span><span></span><span></span>
       </button>
       <a href="#/" class="marchio" aria-label="Notaris — home">
@@ -46,33 +47,35 @@
     </header>
 
     <dialog id="menu" aria-label="Menu">
-      <button class="chiudi" aria-label="Chiudi menu">✕</button>
+      <div class="dialog-top">
+        <button class="chiudi" type="button" aria-label="Chiudi menu">✕</button>
+      </div>
       <div id="voci"></div>
     </dialog>
     <dialog id="scheda" aria-label="Scheda prodotto"></dialog>
-    <main id="app"></main>
+    <main id="app" tabindex="-1"></main>
 
     <footer>
-      <img src="Notaris_Logo.png" alt="" loading="lazy" onerror="this.remove()" />
-      <div>
+      <img class="footer-logo" src="Notaris_Logo.png" alt="Notaris" loading="lazy" decoding="async" onerror="this.remove()" />
+      <div class="footer-col">
         <h3>Negozio</h3>
         <a href="#/c/uomo/tutto">Uomo</a>
         <a href="#/c/donna/tutto">Donna</a>
         <a href="#/c/bambino/tutto">For Kids</a>
         <a href="#/novita">Novità</a>
       </div>
-      <div>
+      <div class="footer-col">
         <h3>Assistenza</h3>
         <a href="mailto:info@notaris.it">Contattaci</a>
         <a href="#/">Spedizioni e resi</a>
         <a href="#/">Privacy</a>
       </div>
-      <div>
+      <div class="footer-col">
         <h3>Seguici</h3>
-        <a href="https://instagram.com" rel="noopener">Instagram</a>
-        <a href="https://tiktok.com" rel="noopener">TikTok</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
       </div>
-      <p>© 2027 Notaris. Tutti i diritti riservati.</p>
+      <p class="footer-copy">© 2027 Notaris. Tutti i diritti riservati.</p>
     </footer>
 
     <div id="avviso" role="status" aria-live="polite"></div>
