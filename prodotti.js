@@ -1,63 +1,38 @@
 /* ===== QUI METTI LE TUE IMMAGINI E I TUOI PRODOTTI =====
-   1. Copia le foto nella cartella img/
-   2. Scrivi il nome del file in ogni colore qui sotto
-   Formato: p(reparto, categoria, nome, prezzo, colori, novita)
-   colore:  ["Nome", "#codice", "img/file.jpg"]                */
+   1. Copia le foto nella cartella img/ (o usa il nome file diretto)
+   2. Formato: p(reparto, categoria, nome, prezzo, colori, novita)
+   colore: ["Nome", "#codice", "percorso/file.png"] */
 
-const EMAIL_ORDINI = "info@notaris.it";   // la tua email
-const HERO = "img/hero.jpg";              // immagine principale
-const VIDEO = "video/notaris.mp4";        // video
+const EMAIL_ORDINI = "info@notaris.it";
+const HERO = "ragazzifelpa.jpeg";
+const VIDEO = "video/notaris.mp4";
 
-const p = (reparto, categoria, nome, prezzo, colori, novita = false) =>
-  ({ id: `${reparto}-${nome}`, reparto, categoria, nome, prezzo, colori, novita });
+const p = (reparto, categoria, nome, prezzo, colori, novita = false) => ({
+  id: `${reparto}-${nome}`.toLowerCase().replace(/\s+/g, "-"),
+  reparto,
+  categoria,
+  nome,
+  prezzo,
+  colori,
+  novita,
+});
 
-// Crea i colori con i nomi file: img/uomo-felpa-nero.jpg, ecc.
-const c = (base) => [["Nero", "#000000"], ["Bianco", "#ffffff"], ["Bordeaux", "#5c1220"]]
-  .map(([n, h]) => [n, h, `img/${base}-${n.toLowerCase()}.jpg`]);
+const c = (base) =>
+  [["Nero", "#000000"], ["Bianco", "#ffffff"], ["Bordeaux", "#5c1220"]].map(
+    ([n, h]) => [n, h, `img/${base}-${n.toLowerCase()}.jpg`]
+  );
 
 const PRODOTTI = [
-
-  p("uomo", "felpe", "Felpa Classic Nera", 24.90, [
-    ["Nero", "#000000", "Felpa Classic Nera.png"],
-  ], true),
-
-  p("uomo", "felpe", "Felpa Classic Bianca", 24.90, [
-    ["Bianco", "#ffffff", "Felpa Classic Bianca.png"],
-  ], true),
-
-   p("uomo", "felpe", "Felpa Classic Blu Navy", 24.90, [
-    ["Blu Navy", "#1a2b51", "Felpa Classic Blu Navy.png"],
-  ], true),
-
-   p("uomo", "felpe", "Felpa Classic Verde", 24.90, [
-    ["Verde", "#1d3e24", "Felpa Classic Verde.png"],
-  ], true),
-
-   p("uomo", "felpe", "Felpa Classic Rossa", 24.90, [
-    ["Rossa", "#971313", "Felpa Classic Rossa.png"],
-  ], true),
-
-   p("uomo", "felpe", "Felpa Classic Marrone", 24.90, [
-    ["Marrone", "#2e1c14", "Felpa Classic Marrone.png"],
-  ], true),
-
-   p("uomo", "felpe", "Felpa Classic Celeste", 24.90, [
-    ["Celeste", "#5faeb8", "Felpa Classic Celeste.png"],
-  ], true),
-
-   p("uomo", "felpe", "Felpa Classic Panna", 24.90, [
-    ["Panna", "#f3e7c6", "Felpa Classic Panna.png"],
-  ], true),
-
-   p("uomo", "felpe", "Felpa Classic Rosa", 24.90, [
-    ["Rosa", "#e2a2a2", "Felpa Classic Rosa.png"],
-  ], true),
-
-   p("uomo", "felpe", "Felpa Classic Lilla", 24.90, [
-    ["Lilla", "#f1a1f5", "Felpa Classic Lilla.png"],
-  ], true),
-
-
+  p("uomo", "felpe", "Felpa Classic Nera", 24.9, [["Nero", "#000000", "Felpa Classic Nera.png"]], true),
+  p("uomo", "felpe", "Felpa Classic Bianca", 24.9, [["Bianco", "#ffffff", "Felpa Classic Bianca.png"]], true),
+  p("uomo", "felpe", "Felpa Classic Blu Navy", 24.9, [["Blu Navy", "#1a2b51", "Felpa Classic Blu Navy.png"]], true),
+  p("uomo", "felpe", "Felpa Classic Verde", 24.9, [["Verde", "#1d3e24", "Felpa Classic Verde.png"]], true),
+  p("uomo", "felpe", "Felpa Classic Rossa", 24.9, [["Rossa", "#971313", "Felpa Classic Rossa.png"]], true),
+  p("uomo", "felpe", "Felpa Classic Marrone", 24.9, [["Marrone", "#2e1c14", "Felpa Classic Marrone.png"]], true),
+  p("uomo", "felpe", "Felpa Classic Celeste", 24.9, [["Celeste", "#5faeb8", "Felpa Classic Celeste.png"]], true),
+  p("uomo", "felpe", "Felpa Classic Panna", 24.9, [["Panna", "#f3e7c6", "Felpa Classic Panna.png"]], true),
+  p("uomo", "felpe", "Felpa Classic Rosa", 24.9, [["Rosa", "#e2a2a2", "Felpa Classic Rosa.png"]], true),
+  p("uomo", "felpe", "Felpa Classic Lilla", 24.9, [["Lilla", "#f1a1f5", "Felpa Classic Lilla.png"]], true),
 
   p("uomo", "giacche", "Giacca Archivio", 129, c("uomo-giacca"), true),
   p("uomo", "maglie", "Maglia Iniziale", 34.9, c("uomo-maglia")),
