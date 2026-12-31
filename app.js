@@ -107,7 +107,7 @@ const griglia = (lista, vuoto) =>
     : `<p class="vuoto-msg">${esc(vuoto)}</p>`;
 
 function home() {
-  const heroSrc = typeof HERO === "string" && HERO ? HERO : "ragazzifelpa.jpeg";
+  const heroSrc = typeof HERO === "string" && HERO ? HERO : "bluhoodiecar.jpeg";
   const novita = PRODOTTI.filter((x) => x.novita).slice(0, 8);
   return `
   <section class="hero">
