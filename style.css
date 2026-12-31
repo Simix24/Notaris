@@ -10,7 +10,7 @@
   --grigio: #e7e7e7;
   --grigio2: #d4d4d4;
   --testo2: #6f6f6f;
-  --bordeaux: #5c1220;
+  --bordeaux: #20125c;
   --accento: #080808;
   --molla: cubic-bezier(0.22, 1, 0.36, 1);
   --pad: clamp(16px, 4vw, 56px);
@@ -300,7 +300,7 @@ video {
 .categoria:nth-child(3) { background: #555; }
 
 .community {
-  background: radial-gradient(120% 160% at 15% 0%, #8a1f33, var(--bordeaux) 55%, #380a14);
+  background: radial-gradient(120% 160% at 15% 0%, #1f2f8a, var(--bordeaux) 55%, #0b0a38);
   color: #fff;
   text-align: center;
   overflow: hidden;
